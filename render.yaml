@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: crypto-futures-bot
+    runtime: docker
+    plan: free
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: SCANNER_ENABLED
+        value: "true"
+      - key: SCANNER_INTERVAL_SECONDS
+        value: "300"
+      - key: SCANNER_CONFIDENCE_THRESHOLD
+        value: "70"
+      - key: SCANNER_COOLDOWN_MINUTES
+        value: "60"
