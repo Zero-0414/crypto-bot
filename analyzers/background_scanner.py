@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 SCAN_INTERVAL_SECONDS = SCANNER_INTERVAL_SECONDS
 CONFIDENCE_THRESHOLD  = SCANNER_CONFIDENCE_THRESHOLD
 COOLDOWN_MINUTES      = SCANNER_COOLDOWN_MINUTES
-DELAY_BETWEEN_COINS   = 1.5  # секунди між запитами по монетах (rate-limit захист)
+DELAY_BETWEEN_COINS   = 10  # секунди між запитами по монетах (rate-limit захист)
 
 
 class BackgroundScanner:

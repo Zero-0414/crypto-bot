@@ -189,7 +189,7 @@ class MarketAnalyzer:
         if progress_callback:
             await progress_callback(f"🔍 Сканую {len(SCAN_COINS)} монет...\n⏳ ~20-25 секунд (з захистом від rate-limit)")
 
-        valid = await self._scan_coins_throttled(SCAN_COINS, delay_between=1.3)
+        valid = await self._scan_coins_throttled(SCAN_COINS, delay_between=15)
 
         if not valid:
             return {"error": "Не вдалось отримати дані для жодної монети"}
@@ -220,7 +220,7 @@ class MarketAnalyzer:
         return full_result
 
     async def scan_for_alerts(self, coins: list, confidence_threshold: int = 70,
-                               delay_between: float = 1.5) -> list:
+                               delay_between: float = 10) -> list:
         """
         Призначено для фонового сканера (background_scanner.py).
 
